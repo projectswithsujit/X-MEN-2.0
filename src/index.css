@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&display=swap');
+
+:root{
+    --bg:#050505;
+    --panel:#0a0a0a;
+    --border:#1d1d1d;
+    --primary:#00ff88;
+    --text:#e8e8e8;
+    --muted:#7a7a7a;
+}
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Orbitron', monospace;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    background:var(--bg);
+    color:var(--text);
+    overflow:hidden;
+}
+
+/* CENTER CHAT APP */
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* MAIN LAYOUT WRAPPER FEEL (even if not in HTML) */
+body > *{
+    width:100%;
+}
+
+/* HEADER */
+h1{
+    padding:16px 20px;
+    background:var(--panel);
+    border-bottom:1px solid var(--border);
+
+    color:var(--primary);
+    letter-spacing:3px;
+    font-size:1.2rem;
+    text-transform:uppercase;
+
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+h2{
+    padding:10px 20px;
+    font-size:.85rem;
+    color:var(--muted);
+    border-bottom:1px solid var(--border);
+}
+
+#ws-id{
+    color:var(--primary);
+}
+
+/* CHAT AREA */
+#messages{
+    flex:1;
+
+    list-style:none;
+
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+
+    padding:20px;
+
+    overflow-y:auto;
+
+    height: calc(100vh - 140px);
+}
+
+/* SCROLLBAR */
+#messages::-webkit-scrollbar{
+    width:6px;
+}
+
+#messages::-webkit-scrollbar-thumb{
+    background:#222;
+    border-radius:10px;
+}
+
+#messages::-webkit-scrollbar-thumb:hover{
+    background:var(--primary);
+}
+
+/* BASE MESSAGE */
+#messages li{
+    max-width:55%;              /* KEY FIX FOR DESKTOP */
+    padding:12px 14px;
+
+    border-radius:14px;
+
+    font-size:1rem;
+    line-height:1.4;
+
+    word-break:break-word;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:6px;
+}
+
+/* USERNAME INSIDE MESSAGE */
+#messages li span{
+    font-size:.75rem;
+    color:var(--muted);
+    opacity:.7;
+}
+
+/* ME (RIGHT SIDE) */
+#messages li.me{
+    align-self:flex-end;
+
+    background:#001a0d;
+    border:1px solid rgba(0,255,136,.25);
+    color:#d6ffe9;
+
+    border-bottom-right-radius:4px;
+
+    box-shadow:0 0 10px rgba(0,255,136,.08);
+}
+
+/* OTHER (LEFT SIDE) */
+#messages li.others{
+    align-self:flex-start;
+
+    background:#101010;
+    border:1px solid #2a2a2a;
+
+    color:#e6e6e6;
+
+    border-bottom-left-radius:4px;
+}
+
+/* INPUT AREA */
+form{
+    display:flex;
+    gap:10px;
+
+    padding:14px;
+
+    background:var(--panel);
+    border-top:1px solid var(--border);
+
+    flex-shrink:0;
+}
+
+/* INPUT */
+#messageText{
+    flex:1;
+
+    padding:12px 14px;
+
+    background:#0f0f0f;
+
+    border:1px solid #222;
+
+    border-radius:10px;
+
+    color:#fff;
+
+    outline:none;
+
+    font-size:1rem;
+}
+
+#messageText:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 12px rgba(0,255,136,.15);
+}
+
+/* BUTTON */
+button{
+    padding:0 18px;
+
+    border-radius:10px;
+
+    border:1px solid rgba(0,255,136,.3);
+
+    background:#111;
+
+    color:var(--primary);
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.2s;
+}
+
+button:hover{
+    background:rgba(0,255,136,.08);
+    transform:translateY(-2px);
+}
+
+/* DESKTOP IMPROVEMENTS */
+@media (min-width:1024px){
+
+    #messages{
+        max-width:900px;
+        margin:0 auto;
+    }
+
+    form{
+        max-width:900px;
+        margin:0 auto;
+    }
+
+    h1, h2{
+        text-align:center;
+    }
+}
+
+
+/* left the X-MEN */
+
+#messages li.left{
+    align-self: center;
+
+    opacity: 0.65;
+    color:#e6e6e6;
+
+    position:relative;
+}
+
