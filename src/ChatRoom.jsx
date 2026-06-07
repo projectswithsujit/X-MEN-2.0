@@ -1,8 +1,25 @@
 
 export default function ChatRoom({ id, username }) {
 
+    
     let cid = `#${id}`;
-    var ws = new WebSocket(`ws://localhost:8000/ws/${id}/${username}`);
+    var ws = new WebSocket(
+        `wss://x-men-2-back-end.onrender.com/ws/${id}/${username}`
+    );
+
+
+
+    ws.onopen = () => {
+      console.log("CONNECTED")
+    }
+
+    ws.onclose = () => {
+      console.log("CLOSED")
+    }
+
+    ws.onerror = (e) => {
+      console.log("ERROR", e)
+    }
 
 
 
